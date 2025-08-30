@@ -1,0 +1,22 @@
+@model BibliotecaWeb.Models.Biblioteca
+@{
+    ViewData["Title"] = "Detalles Biblioteca";
+}
+<h1>Detalles</h1>
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Dirección</dt>
+    <dd class="col-sm-9">@Model.Direccion</dd>
+    <dt class="col-sm-3">Capacidad</dt>
+    <dd class="col-sm-9">@Model.Capacidad</dd>
+    <dt class="col-sm-3">Tipo</dt>
+    <dd class="col-sm-9">@Model.TipoInstitucion</dd>
+</dl>
+<h4>Libros</h4>
+<ul>
+@foreach (var l in Model.Libros) {
+    <li>@l.Titulo</li>
+}
+</ul>
+

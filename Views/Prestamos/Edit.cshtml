@@ -1,0 +1,48 @@
+@model BibliotecaWeb.Models.Prestamo
+@{
+    ViewData["Title"] = "Editar Préstamo";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+}
+@if (!isAjax)
+{
+    <h1>Editar Préstamo</h1>
+}
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="LibroId" class="form-label"></label>
+        <select asp-for="LibroId" class="form-select" asp-items="ViewBag.LibroId"></select>
+        <span asp-validation-for="LibroId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="EstudianteId" class="form-label"></label>
+        <select asp-for="EstudianteId" class="form-select" asp-items="ViewBag.EstudianteId"></select>
+        <span asp-validation-for="EstudianteId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaPrestamo" class="form-label"></label>
+        <input asp-for="FechaPrestamo" class="form-control" />
+        <span asp-validation-for="FechaPrestamo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="FechaDevolucion" class="form-label"></label>
+        <input asp-for="FechaDevolucion" class="form-control" />
+        <span asp-validation-for="FechaDevolucion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Estado" class="form-label"></label>
+        <input asp-for="Estado" class="form-control" />
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Multa" class="form-label"></label>
+        <input asp-for="Multa" class="form-control" />
+        <span asp-validation-for="Multa" class="text-danger"></span>
+    </div>
+    @if (!isAjax)
+    {
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    }
+</form>

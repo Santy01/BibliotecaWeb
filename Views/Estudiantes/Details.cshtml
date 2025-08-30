@@ -1,0 +1,22 @@
+@model BibliotecaWeb.Models.Estudiante
+@{
+    ViewData["Title"] = "Detalles Estudiante";
+}
+<h1>Detalles</h1>
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Carrera</dt>
+    <dd class="col-sm-9">@Model.CarreraEstudio</dd>
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Ingreso</dt>
+    <dd class="col-sm-9">@Model.FechaIngreso.ToString("yyyy-MM-dd")</dd>
+</dl>
+<h4>Préstamos</h4>
+<ul>
+@foreach (var p in Model.Prestamos) {
+    <li>@p.Libro?.Titulo - @p.Estado</li>
+}
+</ul>
+

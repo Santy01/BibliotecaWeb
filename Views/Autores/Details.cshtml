@@ -1,0 +1,22 @@
+@model BibliotecaWeb.Models.Autor
+@{
+    ViewData["Title"] = "Detalles Autor";
+}
+<h1>Detalles</h1>
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Nacionalidad</dt>
+    <dd class="col-sm-9">@Model.Nacionalidad</dd>
+    <dt class="col-sm-3">Fecha Nacimiento</dt>
+    <dd class="col-sm-9">@Model.FechaNacimiento.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-3">Especialidad</dt>
+    <dd class="col-sm-9">@Model.Especialidad</dd>
+</dl>
+<h4>Libros</h4>
+<ul>
+@foreach (var l in Model.Libros) {
+    <li>@l.Titulo</li>
+}
+</ul>
+

@@ -1,0 +1,23 @@
+@model BibliotecaWeb.Models.Autor
+@{
+    ViewData["Title"] = "Eliminar Autor";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+}
+@if (!isAjax)
+{
+    <h1>Eliminar</h1>
+}
+<h3>¿Estás seguro de eliminar este autor?</h3>
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+</dl>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    @if (!isAjax)
+    {
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    }
+    <!-- En modal, los botones vienen en el footer global -->
+</form>

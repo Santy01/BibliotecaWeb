@@ -1,0 +1,35 @@
+@model IEnumerable<BibliotecaWeb.Models.Estudiante>
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+<h1>Estudiantes</h1>
+<p>
+    <a href="#" data-modal-url="@Url.Action("Create")" data-modal-title="Nuevo estudiante" class="btn btn-primary">Nuevo Estudiante</a>
+    <a asp-controller="Prestamos" asp-action="Index" class="btn btn-secondary">Préstamos</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Carrera</th>
+            <th>Email</th>
+            <th>Ingreso</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.CarreraEstudio</td>
+            <td>@item.Email</td>
+            <td>@item.FechaIngreso.ToString("yyyy-MM-dd")</td>
+            <td>
+                <a href="#" data-modal-url="@Url.Action("Edit", new { id = item.Id })" data-modal-title="Editar estudiante">Editar</a> |
+                <a href="#" data-modal-url="@Url.Action("Details", new { id = item.Id })" data-modal-title="Detalles del estudiante">Detalles</a> |
+                <a href="#" data-delete-url="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

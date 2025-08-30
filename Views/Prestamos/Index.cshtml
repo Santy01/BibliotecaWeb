@@ -1,0 +1,39 @@
+@model IEnumerable<BibliotecaWeb.Models.Prestamo>
+@{
+    ViewData["Title"] = "Préstamos";
+}
+<h1>Préstamos</h1>
+<p>
+    <a href="#" data-modal-url="@Url.Action("Create")" data-modal-title="Nuevo préstamo" class="btn btn-primary">Nuevo Préstamo</a>
+    <a asp-controller="Estudiantes" asp-action="Index" class="btn btn-secondary">Estudiantes</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Libro</th>
+            <th>Estudiante</th>
+            <th>Préstamo</th>
+            <th>Devolución</th>
+            <th>Estado</th>
+            <th>Multa</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Libro?.Titulo</td>
+            <td>@item.Estudiante?.Nombre</td>
+            <td>@item.FechaPrestamo.ToString("yyyy-MM-dd")</td>
+            <td>@(item.FechaDevolucion?.ToString("yyyy-MM-dd") ?? "-")</td>
+            <td>@item.Estado</td>
+            <td>@item.Multa.ToString("C")</td>
+            <td>
+                <a href="#" data-modal-url="@Url.Action("Edit", new { id = item.Id })" data-modal-title="Editar préstamo">Editar</a> |
+                <a href="#" data-modal-url="@Url.Action("Details", new { id = item.Id })" data-modal-title="Detalles del préstamo">Detalles</a> |
+                <a href="#" data-delete-url="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

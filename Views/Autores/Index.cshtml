@@ -1,0 +1,41 @@
+@model IEnumerable<BibliotecaWeb.Models.Autor>
+@{
+    ViewData["Title"] = "Autores";
+}
+<h1>Autores</h1>
+<p>
+    <a href="#" data-modal-url="@Url.Action("Create")" data-modal-title="Nuevo autor" class="btn btn-primary">Nuevo Autor</a>
+    <a asp-controller="Bibliotecas" asp-action="Index" class="btn btn-secondary">Bibliotecas</a>
+    <a asp-controller="Libros" asp-action="Index" class="btn btn-secondary">Libros</a>
+    <a asp-controller="Estudiantes" asp-action="Index" class="btn btn-secondary">Estudiantes</a>
+    <a asp-controller="Prestamos" asp-action="Index" class="btn btn-secondary">Préstamos</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-link">Inicio</a>
+    
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Nacionalidad</th>
+            <th>Fecha Nac.</th>
+            <th>Especialidad</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.Nacionalidad</td>
+            <td>@item.FechaNacimiento.ToString("yyyy-MM-dd")</td>
+            <td>@item.Especialidad</td>
+            <td>
+                <a href="#" data-modal-url="@Url.Action("Edit", new { id = item.Id })" data-modal-title="Editar autor">Editar</a> |
+                <a href="#" data-modal-url="@Url.Action("Details", new { id = item.Id })" data-modal-title="Detalles del autor">Detalles</a> |
+                <a href="#" data-delete-url="@Url.Action("Delete", new { id = item.Id })">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+    
+</table>

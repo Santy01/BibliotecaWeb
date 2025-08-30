@@ -1,0 +1,37 @@
+@model BibliotecaWeb.Models.Biblioteca
+@{
+    ViewData["Title"] = "Crear Biblioteca";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+}
+@if (!isAjax)
+{
+    <h1>Crear Biblioteca</h1>
+}
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Capacidad" class="form-label"></label>
+        <input asp-for="Capacidad" class="form-control" />
+        <span asp-validation-for="Capacidad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TipoInstitucion" class="form-label"></label>
+        <input asp-for="TipoInstitucion" class="form-control" />
+        <span asp-validation-for="TipoInstitucion" class="text-danger"></span>
+    </div>
+    @if (!isAjax)
+    {
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    }
+</form>

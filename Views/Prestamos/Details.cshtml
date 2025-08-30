@@ -1,0 +1,20 @@
+@model BibliotecaWeb.Models.Prestamo
+@{
+    ViewData["Title"] = "Detalles Préstamo";
+}
+<h1>Detalles</h1>
+<dl class="row">
+    <dt class="col-sm-3">Libro</dt>
+    <dd class="col-sm-9">@Model.Libro?.Titulo</dd>
+    <dt class="col-sm-3">Estudiante</dt>
+    <dd class="col-sm-9">@Model.Estudiante?.Nombre</dd>
+    <dt class="col-sm-3">Préstamo</dt>
+    <dd class="col-sm-9">@Model.FechaPrestamo.ToString("yyyy-MM-dd")</dd>
+    <dt class="col-sm-3">Devolución</dt>
+    <dd class="col-sm-9">@(Model.FechaDevolucion?.ToString("yyyy-MM-dd") ?? "-")</dd>
+    <dt class="col-sm-3">Estado</dt>
+    <dd class="col-sm-9">@Model.Estado</dd>
+    <dt class="col-sm-3">Multa</dt>
+    <dd class="col-sm-9">@Model.Multa.ToString("C")</dd>
+</dl>
+
